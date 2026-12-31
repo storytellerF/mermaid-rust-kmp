@@ -109,28 +109,29 @@ dependencies = [
 
 [[package]]
 name = "boltffi"
-version = "0.32.0"
+version = "0.33.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e05d80c1712d60c40e8a73a8adf4afdf3f10f5d2b6b3a43120890f7a9a7cc06"
+checksum = "72fe14bb0267e6cbdf741a94fc2fc242088f36dff60287e2b4afaa6ea896511b"
 dependencies = [
  "boltffi_core",
+ "boltffi_dart_runtime",
  "boltffi_macros",
 ]
 
 [[package]]
 name = "boltffi_ast"
-version = "0.32.0"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1171e857538dc76554e541d778bb7f864d5f61be8d1d1c3b7ffb046ee749cc1e"
+checksum = "ae0128c2581dff07db5ad8d78b69e8964653cafac73484042cdc2118bca28b0e"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "boltffi_binding"
-version = "0.32.0"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7e45f0ab068ebfc69438e70c03530156d20287f6123a08933d5e49d55ea1d07d"
+checksum = "693e8a8ce4a2e17831fa817a62d86e5eb783fb7e61e0b5facaddb5c13c6cdca5"
 dependencies = [
  "boltffi_ast",
  "serde",
@@ -139,9 +140,9 @@ dependencies = [
 
 [[package]]
 name = "boltffi_core"
-version = "0.32.0"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cde8e4d66ab470fc0e6fd3d1b631b34c8927d52e0c3e2273f314c92f705d42d2"
+checksum = "30d858502e551ac25f8f6a6b7cc5f8cbb8294bf2e4d91bf342a279900d5ec445"
 dependencies = [
  "boltffi_macros",
  "url",
@@ -149,10 +150,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "boltffi_macros"
-version = "0.32.0"
+name = "boltffi_dart_runtime"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9d93561b4c4510cde1a6d07208c8921b00b7d40b026fe5738574f0bbf131df3f"
+checksum = "39b8c3773c2020e79bc980e924d5fcacee8e148e6ae394a01050cd97124afefc"
+
+[[package]]
+name = "boltffi_macros"
+version = "0.33.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d405655ed777850ebe5d35d731fa80485170c48eee1c74efd08ce336f59541f3"
 dependencies = [
  "boltffi_ast",
  "boltffi_binding",
@@ -160,26 +167,21 @@ dependencies = [
  "proc-macro-crate",
  "proc-macro2",
  "quote",
- "rustc_lexer",
  "serde",
  "serde_json",
- "syn 2.0.118",
- "toml",
+ "syn 3.0.14",
 ]
 
 [[package]]
 name = "boltffi_scan"
-version = "0.32.0"
+version = "0.33.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c5d9a04ddd4cc66c78ac83f1f9e8606c173f19c22733aff09c84cb0ffe832e8a"
+checksum = "c0dfeefdb3d6c4ce956d520d1120df9ec8bfe3963a0be59a37083dd2cd3e7031"
 dependencies = [
  "boltffi_ast",
  "proc-macro2",
  "quote",
- "serde",
- "serde_json",
- "syn 2.0.118",
- "walkdir",
+ "syn 3.0.14",
 ]
 
 [[package]]
@@ -1466,15 +1468,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
 
 [[package]]
-name = "rustc_lexer"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c86aae0c77166108c01305ee1a36a1e77289d7dc6ca0a3cd91ff4992de2d16a5"
-dependencies = [
- "unicode-xid",
-]
-
-[[package]]
 name = "rustc_version"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1576,25 +1569,17 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.150"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
+ "foldhash 0.2.0",
  "indexmap",
  "itoa",
  "memchr",
  "serde",
  "serde_core",
  "zmij",
-]
-
-[[package]]
-name = "serde_spanned"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6662b5879511e06e8999a8a235d848113e942c9124f211511b16466ee2995f26"
-dependencies = [
- "serde_core",
 ]
 
 [[package]]
@@ -1731,6 +1716,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "syn"
+version = "3.0.14"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "unicode-ident",
+]
+
+[[package]]
 name = "synstructure"
 version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1781,21 +1777,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "toml"
-version = "1.1.6+spec-1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "920602543f0911ab71da12c50d59701da54c196d1a2bf5cb4b75667f137a406a"
-dependencies = [
- "indexmap",
- "serde_core",
- "serde_spanned",
- "toml_datetime",
- "toml_parser",
- "toml_writer",
- "winnow",
-]
-
-[[package]]
 name = "toml_datetime"
 version = "1.1.1+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1824,12 +1805,6 @@ checksum = "1d38ac1cf9b95face32296c0a3ede1fdc270627c9d9c02a7274dd6d960dc4d56"
 dependencies = [
  "winnow",
 ]
-
-[[package]]
-name = "toml_writer"
-version = "1.1.2+spec-1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d56353a2a665ad0f41a421187180aab746c8c325620617ad883a99a1cbe66d2"
 
 [[package]]
 name = "typenum"
