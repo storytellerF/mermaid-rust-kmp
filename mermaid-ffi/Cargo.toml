@@ -7,7 +7,7 @@ edition = "2024"
 crate-type = ["cdylib", "staticlib"]
 
 [dependencies]
-boltffi = "0.32"
+boltffi = "0.33"
 serde_json = "1"
 chrono = { version = "0.4", default-features = false, features = ["std"] }
 
